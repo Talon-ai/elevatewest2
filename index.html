@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- 1. Document Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEVATE WEST — Members Club | Respect The Plant. Respect The People.</title>
+  <meta name="description" content="ELEVATE WEST — Members Club: A botanical hospitality, spatial lounge, and curated product experience. Respect The Plant. Respect The People." />
+
+  <!-- 2. External Font Imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 3. Design Tokens & CSS Variables */
+    :root {
+      --color-obsidian: #151817;
+      --color-charcoal: #222825;
+      --color-deep-forest: #173B2B;
+      --color-emerald: #22C55E;
+      --color-sage: #8FA58E;
+      --color-amber: #F59E0B;
+      --color-burnt-orange: #D97706;
+      --color-honey-wood: #A87543;
+      --color-ivory: #F5F0E6;
+      --color-warm-white: #FAF9F6;
+      --color-slate: #52636A;
+
+      --ink-on-dark: #F5F0E6;
+      --ink-muted-dark: #B6BFB9;
+      --ink-on-light: #151817;
+      --ink-muted-light: #4A544F;
+
+      --hairline-dark: rgba(245, 240, 230, 0.14);
+      --hairline-light: rgba(21, 24, 23, 0.12);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1360px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    /* 4. Global Reset & Typography */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-obsidian);
+      color: var(--ink-on-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .font-serif-editorial {
+      font-family: var(--font-serif);
+      letter-spacing: -0.01em;
+    }
+
+    .font-display-mark {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-spec {
+      font-family: var(--font-mono);
+    }
+
+    .label-condensed {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-inline: clamp(1.15rem, 3vw, 2.5rem);
+    }
+
+    .section-pad {
+      padding-block: clamp(4.25rem, 7vw, 6.75rem);
+    }
+
+    /* Material Surfaces & Restrained Glass */
+    .texture-timber {
+      background-color: var(--color-honey-wood);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(42, 23, 8, 0.28) 0px,
+          rgba(42, 23, 8, 0.28) 2px,
+          transparent 2px,
+          transparent 68px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(226, 178, 126, 0.3) 0%,
+          rgba(168, 117, 67, 0.12) 45%,
+          rgba(78, 45, 18, 0.45) 100%
+        );
+    }
+
+    .frosted-surface {
+      background: rgba(21, 24, 23, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.7rem 1.45rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color 240ms var(--ease-out),
+        border-color 240ms var(--ease-out),
+        color 240ms var(--ease-out),
+        transform 240ms var(--ease-out);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-amber {
+      background-color: var(--color-amber);
+      color: var(--color-obsidian);
+      border-color: var(--color-amber);
+    }
+
+    .btn-primary-amber:hover {
+      background-color: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    .btn-secondary-dark {
+      background-color: rgba(245, 240, 230, 0.05);
+      color: var(--color-ivory);
+      border-color: rgba(245, 240, 230, 0.24);
+    }
+
+    .btn-secondary-dark:hover {
+      background-color: rgba(245, 240, 230, 0.12);
+      border-color: rgba(245, 240, 230, 0.42);
+    }
+
+    .btn-solid-dark {
+      background-color: var(--color-obsidian);
+      color: var(--color-ivory);
+      border-color: var(--color-obsidian);
+    }
+
+    .btn-solid-dark:hover {
+      background-color: #262c29;
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--color-obsidian);
+      border-color: rgba(21, 24, 23, 0.26);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--color-obsidian);
+      background-color: rgba(21, 24, 23, 0.04);
+    }
+
+    /* 5. Navigation Styles */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(21, 24, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--hairline-dark);
+      color: var(--ink-on-dark);
+    }
+
+    .site-header.is-light-band:not(.is-scrolled) {
+      background-color: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--hairline-light);
+      color: var(--ink-on-light);
+    }
+
+    .header-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0.72rem clamp(1.15rem, 3vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 44px;
+    }
+
+    .ew-crest-box {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background-color: rgba(21, 24, 23, 0.88);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--color-amber);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      padding-block: 0.35rem;
+      opacity: 0.84;
+      transition: opacity 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      opacity: 1;
+      color: var(--color-amber);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: var(--color-amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-dark);
+      background: rgba(21, 24, 23, 0.72);
+      color: var(--ink-on-dark);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .site-header.is-light-band:not(.is-scrolled) .mobile-menu-btn {
+      border-color: var(--hairline-light);
+      background: rgba(250, 249, 246, 0.88);
+      color: var(--ink-on-light);
+    }
+
+    @media (max-width: 1024px) {
+      .desktop-nav,
+      .header-cta-desktop {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Navigation Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--color-obsidian);
+      color: var(--ink-on-dark);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 240ms var(--ease-out), visibility 240ms var(--ease-out);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-top: 2rem;
+    }
+
+    .mobile-drawer-links a {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--hairline-dark);
+      padding-bottom: 0.55rem;
+    }
+
+    /* 6. Section-Specific Styles */
+
+    /* 01. Hero */
+    .hero-section {
+      position: relative;
+      min-height: 92svh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 5.5rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+      overflow: hidden;
+    }
+
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(21, 24, 23, 0.72) 0%, rgba(21, 24, 23, 0.42) 44%, rgba(21, 24, 23, 0.94) 100%),
+        radial-gradient(circle at 72% 35%, rgba(245, 158, 11, 0.12), transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: end;
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 6.2vw, 5.25rem);
+      font-weight: 600;
+      line-height: 0.98;
+      margin-top: 0.65rem;
+    }
+
+    .hero-motto {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.15vw, 0.88rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-amber);
+      margin-top: 1rem;
+    }
+
+    .hero-copy {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: rgba(245, 240, 230, 0.9);
+      max-width: 34rem;
+      margin-top: 0.9rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.65rem;
+    }
+
+    .hero-env-card {
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .env-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid var(--hairline-dark);
+      font-size: 0.84rem;
+    }
+
+    .env-meta-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .env-key {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-sage);
+    }
+
+    /* 02. The Club / Brand Story */
+    .club-story-section {
+      background-color: var(--color-obsidian);
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-wall-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline-dark);
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-charcoal);
+    }
+
+    .feature-wall-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    @media (max-width: 540px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-item {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-charcoal);
+      border: 1px solid var(--hairline-dark);
+    }
+
+    /* 03. Archetype One — Editorial Drop & Display Rack (Light Studio) */
+    .editorial-rack-section {
+      background-color: var(--color-warm-white);
+      color: var(--ink-on-light);
+      padding-top: clamp(4.25rem, 7vw, 6.5rem);
+    }
+
+    .section-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-heading-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+      font-weight: 600;
+      line-height: 1.04;
+      margin-top: 0.45rem;
+    }
+
+    .studio-rack-shell {
+      background-color: var(--color-ivory);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    .brushed-rail {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8a9296 0%, #d4d8da 25%, #687074 50%, #dce0e2 75%, #8a9296 100%);
+      box-shadow: 0 4px 10px rgba(21, 24, 23, 0.14);
+      margin-bottom: 2rem;
+    }
+
+    .brushed-rail::before,
+    .brushed-rail::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      background-color: var(--color-slate);
+    }
+
+    .brushed-rail::before { left: 16px; }
+    .brushed-rail::after { right: 16px; }
+
+    .spotlight-carousel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .spotlight-carousel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-product-stage {
+      background-color: var(--color-warm-white);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius-md);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .studio-product-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 340ms var(--ease-out);
+    }
+
+    .studio-product-stage img.is-switching {
+      transform: scale(0.985);
+    }
+
+    .hangtag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 24, 23, 0.2);
+      background-color: var(--color-warm-white);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .swatch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 24, 23, 0.18);
+      background-color: var(--color-warm-white);
+      color: var(--ink-on-light);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .swatch-pill.active {
+      border-color: var(--color-obsidian);
+      background-color: var(--color-obsidian);
+      color: var(--color-ivory);
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .rack-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    @media (max-width: 600px) {
+      .rack-thumbnails {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .thumb-card {
+      text-align: left;
+      background-color: var(--color-warm-white);
+      border: 1px solid rgba(21, 24, 23, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem;
+      cursor: pointer;
+      transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .thumb-card:hover,
+    .thumb-card.active {
+      border-color: var(--color-obsidian);
+      transform: translateY(-1px);
+    }
+
+    .thumb-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Continuous Bottom Marquee */
+    .marquee-strip {
+      margin-top: clamp(3.5rem, 6vw, 5rem);
+      background-color: var(--color-obsidian);
+      color: var(--color-ivory);
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+      padding-block: 0.95rem;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLinear 40s linear infinite;
+    }
+
+    .marquee-strip.is-paused .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeLinear {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-segment {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-inline: 1.75rem;
+      color: var(--color-ivory);
+    }
+
+    .marquee-segment span {
+      color: var(--color-amber);
+      padding-inline: 0.65rem;
+    }
+
+    /* 04. Archetype Two — Dark 3D Product & Depth Showcase */
+    .dark-niche-section {
+      background-color: var(--color-obsidian);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .niche-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+      perspective: 1200px;
+    }
+
+    @media (max-width: 1080px) {
+      .niche-showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .niche-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .niche-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.14), transparent 68%),
+        linear-gradient(180deg, #222825 0%, #151817 100%);
+      border: 1px solid var(--hairline-dark);
+      padding: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition:
+        transform 300ms var(--ease-out),
+        border-color 240ms var(--ease-out),
+        opacity 240ms var(--ease-out),
+        box-shadow 300ms var(--ease-out);
+    }
+
+    .niche-card:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      transform: translateY(-2px) rotateX(1.5deg);
+    }
+
+    .niche-card.is-selected {
+      border-color: var(--color-amber);
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+
+    .niche-card.is-dimmed {
+      opacity: 0.65;
+    }
+
+    .niche-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .niche-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 340ms var(--ease-out);
+    }
+
+    .niche-card.is-selected .niche-media img {
+      transform: scale(1.035);
+    }
+
+    .niche-focus-drawer {
+      margin-top: 1.75rem;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: center;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    @media (max-width: 860px) {
+      .niche-focus-drawer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .focus-stage-img {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline-dark);
+    }
+
+    .focus-stage-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 340ms var(--ease-out);
+    }
+
+    /* 05. Archetype Three — Spatial Lounge Explorer */
+    .spatial-section {
+      background-color: var(--color-charcoal);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .spatial-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      background-color: var(--color-obsidian);
+      border: 1px solid var(--hairline-dark);
+      border-bottom: none;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background-color: var(--color-charcoal);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-dark);
+    }
+
+    .mode-tab {
+      min-height: 36px;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted-dark);
+      cursor: pointer;
+      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    .mode-tab.active {
+      background-color: var(--color-amber);
+      color: var(--color-obsidian);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .icon-btn {
+      min-width: 38px;
+      min-height: 38px;
+      padding: 0 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-dark);
+      background-color: var(--color-charcoal);
+      color: var(--ink-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--color-amber);
+    }
+
+    .spatial-main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border: 1px solid var(--hairline-dark);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-obsidian);
+    }
+
+    @media (max-width: 960px) {
+      .spatial-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .floorplan-viewport {
+      position: relative;
+      min-height: 430px;
+      padding: 1.25rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.08), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(245, 240, 230, 0.025) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(245, 240, 230, 0.025) 0 1px, transparent 1px 28px),
+        #121514;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .floorplan-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .floorplan-canvas {
+      transform-origin: center center;
+      transition: transform 260ms var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .arch-zone-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .arch-node {
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-dark);
+      background-color: rgba(34, 40, 37, 0.8);
+    }
+
+    .arch-node.counter-node {
+      border-color: rgba(168, 117, 67, 0.55);
+      background: linear-gradient(90deg, rgba(168, 117, 67, 0.22), rgba(34, 40, 37, 0.85));
+    }
+
+    .seating-zones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 720px) {
+      .arch-zone-row,
+      .seating-zones-grid {
+        grid-template-columns: 1fr;
+      }
+      .floorplan-viewport {
+        cursor: default;
+        touch-action: auto;
+      }
+    }
+
+    .zone-box {
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      border: 1px solid var(--hairline-dark);
+      background-color: rgba(21, 24, 23, 0.92);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+    }
+
+    .zone-box.is-active {
+      border-color: var(--color-amber);
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+
+    .seat-buttons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .seat-btn {
+      min-height: 38px;
+      min-width: 44px;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .seat-btn.state-available {
+      background-color: rgba(143, 165, 142, 0.16);
+      border-color: rgba(143, 165, 142, 0.55);
+      color: var(--color-ivory);
+    }
+
+    .seat-btn.state-unavailable {
+      background-color: rgba(82, 99, 106, 0.16);
+      border-color: rgba(82, 99, 106, 0.35);
+      color: var(--ink-muted-dark);
+      opacity: 0.65;
+    }
+
+    .seat-btn.state-selected {
+      background-color: var(--color-amber);
+      border-color: #fde68a;
+      color: var(--color-obsidian);
+      font-weight: 600;
+    }
+
+    .first-person-stage {
+      display: none;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      aspect-ratio: 16 / 10;
+    }
+
+    .first-person-stage.active {
+      display: block;
+    }
+
+    .first-person-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sightline-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(21, 24, 23, 0.25) 0%, rgba(21, 24, 23, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+    }
+
+    .seat-summary-aside {
+      padding: 1.5rem;
+      border-left: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background-color: var(--color-charcoal);
+    }
+
+    @media (max-width: 960px) {
+      .seat-summary-aside {
+        border-left: none;
+        border-top: 1px solid var(--hairline-dark);
+      }
+    }
+
+    /* 06–09. Archetype Four — Dark Editorial Membership, Receipt, Team & Gallery */
+    .editorial-dark-band {
+      background-color: var(--color-obsidian);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .editorial-campaign-hero {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.02;
+      margin-top: 0.5rem;
+    }
+
+    .membership-editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 920px) {
+      .membership-editorial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-editorial-card {
+      background-color: var(--color-charcoal);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .tier-benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted-dark);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    /* Receipt & Hospitality Grid */
+    .receipt-hospitality-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .receipt-hospitality-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ivory-receipt {
+      background-color: var(--color-ivory);
+      color: var(--ink-on-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.4rem, 3vw, 2.1rem);
+      border-top: 4px solid var(--color-burnt-orange);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 0.85rem 0.65rem;
+      border-bottom: 1px dashed rgba(21, 24, 23, 0.22);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .receipt-row:hover {
+      background-color: rgba(217, 119, 6, 0.08);
+    }
+
+    .receipt-row.is-checked {
+      background-color: rgba(217, 119, 6, 0.14);
+    }
+
+    .receipt-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--color-burnt-orange);
+      color: #9a3412;
+      opacity: 0;
+      transition: opacity 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .receipt-row.is-checked .receipt-stamp {
+      opacity: 1;
+    }
+
+    /* Overlapping Team Cards */
+    .team-overlap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .team-overlap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-card {
+      background-color: var(--color-charcoal);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .team-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .team-card-body {
+      padding: 1rem;
+      margin-top: -1.1rem;
+      position: relative;
+      background-color: var(--color-charcoal);
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    /* Editorial Proof Gallery */
+    .proof-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-tile {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline-dark);
+      background-color: var(--color-charcoal);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      min-height: 220px;
+    }
+
+    .gallery-tile.span-7 { grid-column: span 7; }
+    .gallery-tile.span-5 { grid-column: span 5; }
+
+    @media (max-width: 820px) {
+      .gallery-tile.span-7,
+      .gallery-tile.span-5 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .gallery-tile.span-7,
+      .gallery-tile.span-5 {
+        grid-column: span 12;
+      }
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      transition: transform 340ms var(--ease-out);
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption-bar {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 0.75rem 0.95rem;
+      background: linear-gradient(180deg, transparent, rgba(21, 24, 23, 0.92));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Visit & Reservation Form */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .enquiry-form-box {
+      background-color: var(--color-charcoal);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.4rem, 3vw, 2.25rem);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      margin-top: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-dark);
+      background-color: var(--color-obsidian);
+      color: var(--ink-on-dark);
+      font-size: 0.9rem;
+    }
+
+    .field-textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--color-amber);
+    }
+
+    /* Lightbox Dialog */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: rgba(12, 15, 14, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-frame {
+      max-width: 920px;
+      width: 100%;
+      background-color: var(--color-charcoal);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .lightbox-frame img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: cover;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #101312;
+      border-top: 1px solid var(--hairline-dark);
+      padding-block: 3rem 2rem;
+    }
+
+    /* 7. Responsive & 8. Accessibility Styles */
+    :focus-visible {
+      outline: 2px solid var(--color-amber);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 9. Semantic HTML Sections -->
+
+  <!-- Persistent Navigation System -->
+  <header id="siteHeader" class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="nav-brand" aria-label="ELEVATE WEST Members Club Home">
+        <span class="ew-crest-box" aria-hidden="true">EW</span>
+        <span>
+          <span class="font-display-mark" style="display:block; font-size:0.86rem; font-weight:700; letter-spacing:0.12em;">ELEVATE WEST</span>
+          <span class="font-mono-spec" style="display:block; font-size:0.64rem; color:var(--color-amber); letter-spacing:0.14em;">MEMBERS CLUB</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#club-story" class="nav-link" data-nav-section="club-story">THE CLUB</a>
+        <a href="#editorial-rack" class="nav-link" data-nav-section="editorial-rack">COLLECTION</a>
+        <a href="#spatial-lounge" class="nav-link" data-nav-section="spatial-lounge">LOUNGE</a>
+        <a href="#membership" class="nav-link" data-nav-section="membership">MEMBERSHIP</a>
+        <a href="#visit-reservation" class="nav-link" data-nav-section="visit-reservation">VISIT</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#membership" class="btn btn-primary-amber header-cta-desktop">EXPLORE MEMBERSHIP</a>
+        <button
+          type="button"
+          id="mobileMenuOpenBtn"
+          class="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="font-mono-spec" style="font-size:0.74rem;">MENU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="font-display-mark" style="font-size:0.9rem; letter-spacing:0.14em; color:var(--color-amber);">ELEVATE WEST</span>
+        <button type="button" id="mobileMenuCloseBtn" class="icon-btn" aria-label="Close navigation menu">CLOSE ✕</button>
+      </div>
+
+      <nav class="mobile-drawer-links" aria-label="Mobile Links">
+        <a href="#club-story" class="drawer-nav-link">The Club</a>
+        <a href="#editorial-rack" class="drawer-nav-link">Collection & Rack</a>
+        <a href="#dark-niches" class="drawer-nav-link">Architectural Niches</a>
+        <a href="#spatial-lounge" class="drawer-nav-link">Spatial Lounge</a>
+        <a href="#membership" class="drawer-nav-link">Membership & Receipt</a>
+        <a href="#visit-reservation" class="drawer-nav-link">Visit & Enquiry</a>
+      </nav>
+    </div>
+
+    <div style="padding-top:1.5rem; border-top:1px solid var(--hairline-dark);">
+      <p class="font-mono-spec" style="font-size:0.72rem; color:var(--ink-muted-dark); margin-bottom:0.9rem;">
+        RESPECT THE PLANT. RESPECT THE PEOPLE. · SUBJECT TO LOCAL LAWS & AGE ELIGIBILITY.
+      </p>
+      <a href="#membership" class="btn btn-primary-amber drawer-nav-link" style="width:100%;">EXPLORE MEMBERSHIP</a>
+    </div>
+  </div>
+
+  <main id="mainContent">
+
+    <!-- 01. HERO — THE ELEVATE WEST ENVIRONMENT -->
+    <section id="hero" class="hero-section" aria-labelledby="heroHeading">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img
+          id="heroBgImg"
+          src=""
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-layout">
+          <div>
+            <p class="label-condensed" style="color:var(--color-sage);">
+              BOTANICAL HOSPITALITY · SPATIAL LOUNGE · MEMBERS CLUB
+            </p>
+            <h1 id="heroHeading" class="hero-headline">
+              ELEVATE WEST<br />
+              <span class="font-serif-editorial" style="font-style:italic; font-weight:500;">Members Club</span>
+            </h1>
+            <p class="hero-motto">RESPECT THE PLANT. RESPECT THE PEOPLE.</p>
+            <p class="hero-copy">
+              An atmosphere shaped by culture, craftsmanship, and community — framed beneath lush botanical foliage, warm tungsten lighting, and reclaimed timber.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#spatial-lounge" class="btn btn-primary-amber">EXPLORE THE CLUB</a>
+              <a href="#membership" class="btn btn-secondary-dark">DISCOVER MEMBERSHIP</a>
+            </div>
+          </div>
+
+          <aside class="hero-env-card frosted-surface" aria-label="Lounge Environment Details">
+            <div class="label-condensed" style="color:var(--color-amber); margin-bottom:0.45rem;">ENVIRONMENT BRIEF</div>
+            <div class="env-meta-row">
+              <span class="env-key">LOCATION</span>
+              <span class="font-mono-spec" style="font-size:0.78rem;">[Location Placeholder — West Lounge]</span>
+            </div>
+            <div class="env-meta-row">
+              <span class="env-key">HOURS</span>
+              <span class="font-mono-spec" style="font-size:0.78rem;">[Opening Hours Placeholder]</span>
+            </div>
+            <div class="env-meta-row">
+              <span class="env-key">ACCESS</span>
+              <span class="font-mono-spec" style="font-size:0.78rem;">Age-Verified · Local Law Compliant</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--ink-muted-dark); margin-top:0.75rem;">
+              Scroll to move from the botanical counter into the editorial display rack, architectural niches, lounge floorplan, and membership brief.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. THE CLUB / BRAND STORY -->
+    <section id="club-story" class="club-story-section section-pad" aria-labelledby="clubStoryHeading">
+      <div class="container">
+        <div class="story-grid">
+          <div class="feature-wall-frame">
+            <img
+              id="clubWallImg"
+              src=""
+              alt="ELEVATE WEST feature wall with monogram crest, overhead botanical foliage canopy, warm string lighting, and reclaimed timber counter"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div>
+            <p class="label-condensed" style="color:var(--color-amber);">01 · THE CLUB & ATMOSPHERE</p>
+            <h2 id="clubStoryHeading" class="section-heading-serif">
+              An invitation into a different kind of atmosphere.
+            </h2>
+            <p style="color:var(--ink-muted-dark); margin-top:1rem; max-width:40rem;">
+              ELEVATE WEST brings together architectural calm, warm reclaimed timber, handcrafted shelving, glass apothecary jars, and kraft packaging beneath a living botanical canopy. Every detail is composed for unhurried conversation and quiet hospitality.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <p class="label-condensed" style="color:var(--color-sage);">ETHOS</p>
+                <p class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.2rem;">Respect The Plant</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted-dark); margin-top:0.25rem;">
+                  Thoughtful presentation, clean vessels, and honest descriptions without exaggerated claims.
+                </p>
+              </div>
+              <div class="pillar-item">
+                <p class="label-condensed" style="color:var(--color-amber);">HOSPITALITY</p>
+                <p class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.2rem;">Respect The People</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted-dark); margin-top:0.25rem;">
+                  A calm, welcoming members environment built on craft, clarity, and community.
+                </p>
+              </div>
+              <div class="pillar-item">
+                <p class="label-condensed" style="color:var(--color-sage);">ARCHITECTURE</p>
+                <p class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.2rem;">Timber & Obsidian</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted-dark); margin-top:0.25rem;">
+                  Honey-toned reclaimed wood, dark stone surfaces, subtle slate accents, and warm globes.
+                </p>
+              </div>
+              <div class="pillar-item">
+                <p class="label-condensed" style="color:var(--color-amber);">DISCOVERY</p>
+                <p class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.2rem;">Curated Vessels</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted-dark); margin-top:0.25rem;">
+                  Apothecary jars, kraft pouches, and club pieces arranged with gallery restraint.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. ARCHETYPE ONE — THE EDITORIAL DROP & DISPLAY RACK -->
+    <section id="editorial-rack" class="editorial-rack-section" aria-labelledby="rackHeading">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <p class="label-condensed" style="color:var(--color-slate);">02 · EDITORIAL DROP & DISPLAY RACK</p>
+            <h2 id="rackHeading" class="section-heading-serif">Studio Rack & Curated Editions</h2>
+          </div>
+
+          <div style="display:flex; gap:0.55rem;" role="group" aria-label="Product carousel controls">
+            <button type="button" id="rackPrevBtn" class="btn btn-outline-light" aria-label="Previous featured item">← PREV</button>
+            <button type="button" id="rackNextBtn" class="btn btn-outline-light" aria-label="Next featured item">NEXT →</button>
+          </div>
+        </div>
+
+        <div class="studio-rack-shell">
+          <div class="brushed-rail" aria-hidden="true"></div>
+
+          <div class="spotlight-carousel-grid">
+            <div class="studio-product-stage">
+              <img
+                id="rackActiveImg"
+                src=""
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+                <span id="rackCollectionTag" class="hangtag-badge">COLLECTION</span>
+                <span id="rackAvailabilityBadge" class="hangtag-badge" style="border-color:rgba(23,59,43,0.35); color:var(--color-deep-forest);">
+                  STATUS
+                </span>
+              </div>
+
+              <h3 id="rackActiveTitle" class="font-serif-editorial" style="font-size:clamp(2rem, 3.6vw, 2.9rem); font-weight:600; line-height:1.08; margin-top:0.75rem;">
+                Product Title
+              </h3>
+
+              <p id="rackActiveDesc" style="color:var(--ink-muted-light); margin-top:0.6rem; max-width:34rem;">
+                Product description.
+              </p>
+
+              <div class="field-group" style="margin-top:1.15rem;">
+                <span class="label-condensed" style="color:var(--ink-muted-light);">SELECT VARIANT</span>
+                <div id="rackVariantSwatches" class="swatch-group" role="group" aria-label="Product variant selection"></div>
+              </div>
+
+              <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--hairline-light); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+                <div>
+                  <span class="font-mono-spec" style="display:block; font-size:0.68rem; color:var(--ink-muted-light); text-transform:uppercase;">SELECTED FORMAT</span>
+                  <strong id="rackSelectedVariantLabel" class="font-mono-spec" style="font-size:0.86rem;">Standard</strong>
+                </div>
+
+                <a href="#visit-reservation" id="rackAvailabilityCta" class="btn btn-solid-dark">
+                  SEE AVAILABILITY
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div id="rackThumbnails" class="rack-thumbnails" role="tablist" aria-label="Select featured edition"></div>
+        </div>
+      </div>
+
+      <!-- Continuous Bottom Marquee -->
+      <div id="brandMarquee" class="marquee-strip" role="region" aria-label="ELEVATE WEST marquee">
+        <div style="display:flex; justify-content:flex-end; padding-inline:1.25rem; margin-bottom:0.35rem;">
+          <button type="button" id="marqueeToggleBtn" class="font-mono-spec" style="background:none; border:none; color:var(--ink-muted-dark); font-size:0.66rem; letter-spacing:0.12em; cursor:pointer; text-transform:uppercase;">
+            Pause Ticker
+          </button>
+        </div>
+        <div class="marquee-track">
+          <div class="marquee-segment">
+            ELEVATE WEST<span>•</span>RESPECT THE PLANT<span>•</span>RESPECT THE PEOPLE<span>•</span>CULTURE<span>•</span>COMMUNITY<span>•</span>CRAFTSMANSHIP
+          </div>
+          <div class="marquee-segment" aria-hidden="true">
+            ELEVATE WEST<span>•</span>RESPECT THE PLANT<span>•</span>RESPECT THE PEOPLE<span>•</span>CULTURE<span>•</span>COMMUNITY<span>•</span>CRAFTSMANSHIP
+          </div>
+          <div class="marquee-segment" aria-hidden="true">
+            ELEVATE WEST<span>•</span>RESPECT THE PLANT<span>•</span>RESPECT THE PEOPLE<span>•</span>CULTURE<span>•</span>COMMUNITY<span>•</span>CRAFTSMANSHIP
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ARCHETYPE TWO — THE DARK 3D PRODUCT & DEPTH SHOWCASE -->
+    <section id="dark-niches" class="dark-niche-section section-pad" aria-labelledby="nichesHeading">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <p class="label-condensed" style="color:var(--color-amber);">03 · ARCHITECTURAL NICHES & DEPTH EXHIBITION</p>
+            <h2 id="nichesHeading" class="section-heading-serif">Obsidian & Timber Study</h2>
+            <p style="color:var(--ink-muted-dark); max-width:38rem; margin-top:0.45rem;">
+              Select a piece within the recessed stone and timber study to bring it into focal view and inspect its material profile.
+            </p>
+          </div>
+          <button type="button" id="resetNicheFocusBtn" class="btn btn-secondary-dark">RETURN TO COLLECTION</button>
+        </div>
+
+        <div id="nicheGrid" class="niche-showcase-grid"></div>
+
+        <div id="nicheFocusPanel" class="niche-focus-drawer frosted-surface" aria-live="polite">
+          <div class="focus-stage-img">
+            <img id="nicheFocusImg" src="" alt="" loading="lazy" decoding="async" />
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <span class="label-condensed" style="color:var(--color-amber);">FOCAL PIECE INSPECTION</span>
+              <button type="button" id="closeNichePanelBtn" class="icon-btn" aria-label="Close expanded product panel">CLOSE ✕</button>
+            </div>
+
+            <h3 id="nicheFocusTitle" class="font-serif-editorial" style="font-size:clamp(1.9rem, 3.2vw, 2.65rem); font-weight:600; margin-top:0.5rem;">
+              Piece Title
+            </h3>
+            <p id="nicheFocusDesc" style="color:var(--ink-muted-dark); margin-top:0.45rem;">
+              Piece description.
+            </p>
+
+            <div class="env-meta-row" style="margin-top:1rem;">
+              <span class="env-key">VARIANT</span>
+              <span id="nicheFocusVariant" class="font-mono-spec" style="font-size:0.8rem;">—</span>
+            </div>
+            <div class="env-meta-row">
+              <span class="env-key">MATERIAL & CRAFT</span>
+              <span id="nicheFocusMaterial" class="font-mono-spec" style="font-size:0.8rem; color:var(--color-ivory);">—</span>
+            </div>
+            <div class="env-meta-row">
+              <span class="env-key">AVAILABILITY</span>
+              <span id="nicheFocusAvailability" class="font-mono-spec" style="font-size:0.8rem; color:var(--color-emerald);">—</span>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.35rem;">
+              <a href="#visit-reservation" class="btn btn-primary-amber">ENQUIRE ABOUT PIECE</a>
+              <button type="button" id="nicheBackToGridBtn" class="btn btn-secondary-dark">ALL COLLECTION ITEMS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ARCHETYPE THREE — THE INTERACTIVE SPATIAL LOUNGE EXPLORER -->
+    <section id="spatial-lounge" class="spatial-section section-pad" aria-labelledby="spatialHeading">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <p class="label-condensed" style="color:var(--color-amber);">04 · SPATIAL LOUNGE & SEAT-VIEW EXPLORER</p>
+            <h2 id="spatialHeading" class="section-heading-serif">Architectural Lounge Floorplan</h2>
+            <p style="color:var(--ink-muted-dark); max-width:40rem; margin-top:0.45rem;">
+              Inspect the room layout from above, zoom or pan across architectural zones, select a seating pod and chair, and switch into First-Person Seat View.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; font-size:0.76rem; color:var(--ink-muted-dark);" class="font-mono-spec">
+            <span><strong style="color:var(--color-sage);">■</strong> Available</span>
+            <span><strong style="color:var(--color-amber);">■</strong> Selected</span>
+            <span><strong style="color:var(--color-slate);">■</strong> Unavailable</span>
+          </div>
+        </div>
+
+        <div class="spatial-toolbar">
+          <div class="mode-switcher" role="group" aria-label="Lounge perspective mode">
+            <button type="button" id="modeOverviewBtn" class="mode-tab active">OVERVIEW</button>
+            <button type="button" id="modeSeatViewBtn" class="mode-tab">FIRST-PERSON SEAT VIEW</button>
+          </div>
+
+          <div class="zoom-controls" aria-label="Floorplan zoom and pan controls">
+            <button type="button" id="zoomOutBtn" class="icon-btn" aria-label="Zoom out floorplan">−</button>
+            <span id="zoomReadout" class="font-mono-spec" style="font-size:0.75rem; min-width:3.4rem; text-align:center;">100%</span>
+            <button type="button" id="zoomInBtn" class="icon-btn" aria-label="Zoom in floorplan">+</button>
+            <button type="button" id="resetViewBtn" class="icon-btn">RESET VIEW</button>
+          </div>
+        </div>
+
+        <div class="spatial-main-grid">
+          <div id="floorplanViewport" class="floorplan-viewport" aria-label="Interactive lounge floorplan">
+            <div id="floorplanCanvas" class="floorplan-canvas">
+              <div class="arch-zone-row">
+                <div class="arch-node">
+                  <span class="font-mono-spec" style="font-size:0.66rem; color:var(--color-sage);">ENTRANCE & RECEPTION</span>
+                  <div style="font-size:0.84rem; font-weight:500; margin-top:0.15rem;">West Entry & Concierge Desk</div>
+                </div>
+                <div class="arch-node counter-node">
+                  <span class="font-mono-spec" style="font-size:0.66rem; color:var(--color-amber);">MAIN FOCAL COUNTER</span>
+                  <div style="font-size:0.84rem; font-weight:500; margin-top:0.15rem;">Reclaimed Timber Counter, Canopy & EW Wall</div>
+                </div>
+              </div>
+
+              <div id="seatingZonesGrid" class="seating-zones-grid"></div>
+            </div>
+
+            <div id="firstPersonStage" class="first-person-stage" aria-live="polite">
+              <img
+                id="firstPersonImg"
+                src=""
+                alt="First-person lounge perspective toward the ELEVATE WEST counter and botanical foliage canopy"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="sightline-overlay">
+                <span class="font-mono-spec" style="font-size:0.68rem; color:var(--color-amber); letter-spacing:0.14em;">
+                  SIMULATED FIRST-PERSON SIGHTLINE
+                </span>
+                <p id="sightlineTitle" class="font-serif-editorial" style="font-size:1.65rem; font-weight:600; margin-top:0.2rem;">
+                  Pod A · Chair A1
+                </p>
+                <p id="sightlineCaption" style="font-size:0.84rem; color:rgba(245,240,230,0.88); margin-top:0.25rem;">
+                  Facing the reclaimed timber consultation counter and overhead leaf canopy.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="seat-summary-aside" aria-label="Selected Seating Summary">
+            <div>
+              <p class="label-condensed" style="color:var(--color-amber);">SEATING & ZONE SUMMARY</p>
+              <h3 id="summaryZoneName" class="font-serif-editorial" style="font-size:1.85rem; font-weight:600; margin-top:0.35rem;">
+                Canopy Counter Pods
+              </h3>
+              <p id="summaryZoneDesc" style="font-size:0.86rem; color:var(--ink-muted-dark); margin-top:0.35rem;">
+                Positioned nearest the reclaimed timber counter, foliage canopy, and EW feature wall.
+              </p>
+
+              <div style="margin-top:1.15rem;">
+                <div class="env-meta-row">
+                  <span class="env-key">SELECTED ZONE</span>
+                  <span id="summaryZoneCode" class="font-mono-spec" style="font-size:0.78rem;">Zone A</span>
+                </div>
+                <div class="env-meta-row">
+                  <span class="env-key">SELECTED SEAT</span>
+                  <span id="summarySeatId" class="font-mono-spec" style="font-size:0.78rem; color:var(--color-amber);">Chair A1</span>
+                </div>
+                <div class="env-meta-row">
+                  <span class="env-key">STATUS</span>
+                  <span id="summarySeatStatus" class="font-mono-spec" style="font-size:0.78rem;">Available</span>
+                </div>
+                <div class="env-meta-row">
+                  <span class="env-key">SESSION RATE</span>
+                  <span id="summarySeatRate" class="font-mono-spec" style="font-size:0.78rem;">[Rate Placeholder — Members Session]</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-mono-spec" style="font-size:0.68rem; color:var(--ink-muted-dark); margin-bottom:0.75rem;">
+                Indicative seating selection only. Seat allocation is subject to member verification and availability.
+              </p>
+              <a href="#visit-reservation" id="seatEnquiryCta" class="btn btn-primary-amber" style="width:100%;">
+                REQUEST THIS SEATING
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06–09. ARCHETYPE FOUR — DARK EDITORIAL MEMBERSHIP, RECEIPT, TEAM & GALLERY -->
+    <section id="membership" class="editorial-dark-band section-pad" aria-labelledby="editorialCampaignHeading">
+      <div class="container">
+        <p class="label-condensed" style="color:var(--color-amber);">05 · MEMBERSHIP & HOSPITALITY EDITORIAL</p>
+        <h2 id="editorialCampaignHeading" class="editorial-campaign-hero">
+          LEAVE DIFFERENT.<br />
+          YOUR CHAIR IS WAITING.<br />
+          <span class="font-serif-editorial" style="font-style:italic; font-weight:500;">THE EXPERIENCE IS YOURS.</span>
+        </h2>
+        <p style="color:var(--ink-muted-dark); max-width:38rem; margin-top:0.85rem;">
+          Membership at ELEVATE WEST is shaped around calm hospitality, respectful cultivation culture, and verified eligibility under applicable local laws.
+        </p>
+
+        <!-- 9.1 Membership Tiers -->
+        <div id="membershipTiersGrid" class="membership-editorial-grid"></div>
+
+        <!-- 9.2 Receipt-Style Interactive Menu & 9.3 People -->
+        <div class="receipt-hospitality-grid">
+          <div class="ivory-receipt" aria-label="Interactive Hospitality Receipt">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--ink-on-light); padding-bottom:0.75rem;">
+              <div>
+                <div class="font-display-mark" style="font-size:1.15rem; font-weight:700; letter-spacing:0.08em;">ELEVATE WEST · BRIEF</div>
+                <div class="font-mono-spec" style="font-size:0.68rem; color:var(--ink-muted-light);">SELECT ITEMS TO BUILD AN INDICATIVE ESTIMATE</div>
+              </div>
+              <button type="button" id="resetReceiptBtn" class="btn btn-outline-light" style="min-height:34px; padding:0.25rem 0.75rem; font-size:0.68rem;">
+                RESET
+              </button>
+            </div>
+
+            <div id="receiptItemsList" style="margin-top:0.4rem;"></div>
+
+            <div style="margin-top:1.15rem; padding-top:0.9rem; border-top:2px solid var(--ink-on-light); display:flex; justify-content:space-between; align-items:center;">
+              <span class="font-mono-spec" style="font-size:0.78rem; font-weight:600;">INDICATIVE ESTIMATE</span>
+              <span id="receiptEstimateValue" class="font-mono-spec" style="font-size:1.15rem; font-weight:600; color:#9a3412;">R150</span>
+            </div>
+
+            <p class="font-mono-spec" style="font-size:0.68rem; color:var(--ink-muted-light); margin-top:0.65rem;">
+              Indicative estimate from configured placeholder figures only — not a confirmed booking or live checkout.
+            </p>
+          </div>
+
+          <div>
+            <p class="label-condensed" style="color:var(--color-sage);">06 · PEOPLE & HOSPITALITY</p>
+            <h3 class="font-serif-editorial" style="font-size:clamp(1.85rem, 3vw, 2.5rem); font-weight:600; margin-top:0.25rem;">
+              Hosts, Guides & Concierge
+            </h3>
+            <p style="color:var(--ink-muted-dark); font-size:0.9rem; margin-top:0.3rem;">
+              Editable team profiles representing the hospitality roles welcoming members across the floor.
+            </p>
+
+            <div id="teamProfilesGrid" class="team-overlap-grid"></div>
+          </div>
+        </div>
+
+        <!-- 9.4 Editorial Proof Gallery -->
+        <div style="margin-top:4rem;">
+          <div class="section-header-flex" style="margin-bottom:1rem;">
+            <div>
+              <p class="label-condensed" style="color:var(--color-amber);">07 · ATMOSPHERE & CRAFT GALLERY</p>
+              <h3 class="font-serif-editorial" style="font-size:clamp(1.85rem, 3.2vw, 2.6rem); font-weight:600; margin-top:0.25rem;">
+                Inside the Space
+              </h3>
+            </div>
+            <p class="font-mono-spec" style="font-size:0.72rem; color:var(--ink-muted-dark);">
+              CLICK ANY FRAME TO OPEN LIGHTBOX
+            </p>
+          </div>
+
+          <div id="proofGalleryGrid" class="proof-gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. VISIT & RESERVATION -->
+    <section id="visit-reservation" class="section-pad" style="background-color:var(--color-charcoal);" aria-labelledby="visitHeading">
+      <div class="container">
+        <div class="visit-grid">
+          <div>
+            <p class="label-condensed" style="color:var(--color-amber);">08 · VISIT & MEMBERSHIP ENQUIRY</p>
+            <h2 id="visitHeading" class="section-heading-serif">Request an Introduction</h2>
+            <p style="color:var(--ink-muted-dark); margin-top:0.75rem;">
+              Share your preferred visit format, seating interest, or membership question. Access and membership are subject to age verification and applicable local laws.
+            </p>
+
+            <div class="frosted-surface" style="border-radius:var(--radius-md); padding:1.25rem; margin-top:1.5rem;">
+              <div class="env-meta-row">
+                <span class="env-key">DISTRICT</span>
+                <span class="font-mono-spec" style="font-size:0.78rem;">[Address Placeholder]</span>
+              </div>
+              <div class="env-meta-row">
+                <span class="env-key">HOURS</span>
+                <span class="font-mono-spec" style="font-size:0.78rem;">[Operating Hours Placeholder]</span>
+              </div>
+              <div class="env-meta-row">
+                <span class="env-key">CONCIERGE</span>
+                <span class="font-mono-spec" style="font-size:0.78rem;">[Contact Email / Handle Placeholder]</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="enquiryForm" class="enquiry-form-box" novalidate>
+            <div class="form-row-2">
+              <div class="field-group" style="margin-top:0;">
+                <label for="visitorName" class="field-label">FULL NAME *</label>
+                <input id="visitorName" name="visitorName" type="text" class="field-input" placeholder="Your name" required />
+              </div>
+
+              <div class="field-group" style="margin-top:0;">
+                <label for="visitorEmail" class="field-label">EMAIL ADDRESS *</label>
+                <input id="visitorEmail" name="visitorEmail" type="email" class="field-input" placeholder="name@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="enquiryTopic" class="field-label">ENQUIRY FOCUS</label>
+                <select id="enquiryTopic" name="enquiryTopic" class="field-select">
+                  <option value="Membership Enquiry">Membership Enquiry</option>
+                  <option value="Lounge Seating & Visit">Lounge Seating & Visit</option>
+                  <option value="Collection & Vessel Availability">Collection & Vessel Availability</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="ageConfirm" class="field-label">ELIGIBILITY & LOCAL LAW *</label>
+                <select id="ageConfirm" name="ageConfirm" class="field-select" required>
+                  <option value="">Select eligibility status</option>
+                  <option value="verified-adult">I meet legal age requirements & comply with local laws</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="enquiryNotes" class="field-label">NOTES & SELECTED BRIEF</label>
+              <textarea id="enquiryNotes" name="enquiryNotes" class="field-textarea" placeholder="Preferred day, seating interest, or questions..."></textarea>
+            </div>
+
+            <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <button type="submit" id="submitEnquiryBtn" class="btn btn-primary-amber">SUBMIT ENQUIRY</button>
+              <span class="font-mono-spec" style="font-size:0.68rem; color:var(--ink-muted-dark);">
+                Demo / front-end enquiry preview — no live booking or backend submission occurs.
+              </span>
+            </div>
+
+            <div id="enquiryFeedback" role="status" aria-live="polite" class="font-mono-spec" style="margin-top:0.9rem; font-size:0.78rem; color:var(--color-amber);"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. FOOTER / BRAND IDENTITY -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:2rem; padding-bottom:2rem; border-bottom:1px solid var(--hairline-dark);">
+        <div>
+          <div class="font-display-mark" style="font-size:1.05rem; font-weight:700; letter-spacing:0.14em;">ELEVATE WEST — MEMBERS CLUB</div>
+          <p class="font-mono-spec" style="font-size:0.72rem; color:var(--color-amber); margin-top:0.35rem;">
+            RESPECT THE PLANT. RESPECT THE PEOPLE.
+          </p>
+        </div>
+
+        <div style="max-width:34rem; font-size:0.78rem; color:var(--ink-muted-dark);">
+          Responsible Hospitality Notice: ELEVATE WEST is presented as a members club concept. Access, membership, and any cannabis-related services are subject to applicable local laws, age eligibility, and verified authorisation. No medical or therapeutic claims are made.
+        </div>
+      </div>
+
+      <div style="padding-top:1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-size:0.75rem; color:var(--ink-muted-dark);" class="font-mono-spec">
+        <span>ELEVATE WEST MEMBERS CLUB</span>
+        <span>DESIGNED FOR ARCHITECTURE, CRAFT & CLARITY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-frame">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.85rem 1.15rem; border-bottom:1px solid var(--hairline-dark);">
+        <div>
+          <span id="lightboxCategory" class="font-mono-spec" style="font-size:0.68rem; color:var(--color-amber); text-transform:uppercase;">CATEGORY</span>
+          <h3 id="lightboxTitle" class="font-serif-editorial" style="font-size:1.35rem; font-weight:600;">Image Title</h3>
+        </div>
+        <button type="button" id="lightboxCloseBtn" class="icon-btn" aria-label="Close gallery lightbox">CLOSE ✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" style="padding:0.9rem 1.15rem; font-size:0.86rem; color:var(--ink-muted-dark);"></p>
+    </div>
+  </div>
+
+  <script>
+    /* 10. JavaScript Configuration */
+    const ELEVATE_CONFIG = {
+      assets: {
+        heroLounge: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#171b19"/>
+                <stop offset="55%" stop-color="#1e2421"/>
+                <stop offset="100%" stop-color="#121514"/>
+              </linearGradient>
+              <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1600" height="960" fill="url(#wallGrad)"/>
+            <rect x="0" y="0" width="1600" height="175" fill="#173B2B"/>
+            <path d="M0,120 Q200,195 400,130 T800,145 T1200,125 T1600,165 L1600,0 L0,0 Z" fill="#234f3a"/>
+            <path d="M0,75 Q260,145 520,85 T1040,105 T1600,80 L1600,0 L0,0 Z" fill="#2f664c" opacity="0.8"/>
+            <circle cx="320" cy="175" r="90" fill="url(#globeGlow)"/>
+            <circle cx="800" cy="185" r="105" fill="url(#globeGlow)"/>
+            <circle cx="1280" cy="172" r="90" fill="url(#globeGlow)"/>
+            <circle cx="320" cy="175" r="11" fill="#fffbeb"/>
+            <circle cx="800" cy="185" r="12" fill="#fffbeb"/>
+            <circle cx="1280" cy="172" r="11" fill="#fffbeb"/>
+            <rect x="520" y="255" width="560" height="295" rx="8" fill="#101312" stroke="#52636A" stroke-width="2"/>
+            <text x="800" y="365" text-anchor="middle" fill="#F59E0B" font-family="Space Grotesk, sans-serif" font-size="76" font-weight="700" letter-spacing="8">EW</text>
+            <text x="800" y="425" text-anchor="middle" fill="#F5F0E6" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="600" letter-spacing="10">ELEVATE WEST</text>
+            <text x="800" y="465" text-anchor="middle" fill="#8FA58E" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="6">MEMBERS CLUB</text>
+            <text x="800" y="505" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="5" opacity="0.85">RESPECT THE PLANT. RESPECT THE PEOPLE.</text>
+            <rect x="170" y="285" width="210" height="255" rx="4" fill="none" stroke="#A87543" stroke-width="8"/>
+            <rect x="1220" y="285" width="210" height="255" rx="4" fill="none" stroke="#A87543" stroke-width="8"/>
+            <rect x="260" y="610" width="1080" height="350" rx="6" fill="#A87543"/>
+            <line x1="440" y1="610" x2="440" y2="960" stroke="#5a3818" stroke-width="3"/>
+            <line x1="620" y1="610" x2="620" y2="960" stroke="#5a3818" stroke-width="3"/>
+            <line x1="800" y1="610" x2="800" y2="960" stroke="#5a3818" stroke-width="3"/>
+            <line x1="980" y1="610" x2="980" y2="960" stroke="#5a3818" stroke-width="3"/>
+            <line x1="1160" y1="610" x2="1160" y2="960" stroke="#5a3818" stroke-width="3"/>
+          </svg>
+        `),
+        featureWall: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+            <rect width="1200" height="900" fill="#151817"/>
+            <rect x="0" y="0" width="1200" height="150" fill="#173B2B"/>
+            <circle cx="260" cy="155" r="70" fill="#F59E0B" opacity="0.25"/>
+            <circle cx="600" cy="160" r="80" fill="#F59E0B" opacity="0.3"/>
+            <circle cx="940" cy="155" r="70" fill="#F59E0B" opacity="0.25"/>
+            <rect x="330" y="220" width="540" height="310" rx="6" fill="#1b201e" stroke="rgba(245,240,230,0.18)" stroke-width="2"/>
+            <text x="600" y="330" text-anchor="middle" fill="#F59E0B" font-family="Space Grotesk, sans-serif" font-size="68" font-weight="700">EW</text>
+            <text x="600" y="390" text-anchor="middle" fill="#F5F0E6" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="600" letter-spacing="8">ELEVATE WEST</text>
+            <text x="600" y="435" text-anchor="middle" fill="#8FA58E" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="5">MEMBERS CLUB</text>
+            <text x="600" y="480" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="4">RESPECT THE PLANT. RESPECT THE PEOPLE.</text>
+            <rect x="180" y="595" width="840" height="305" fill="#A87543"/>
+            <rect x="180" y="595" width="840" height="24" fill="#c48e59"/>
+          </svg>
+        `),
+        glassJar: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+            <rect width="1200" height="900" fill="#FAF9F6"/>
+            <rect x="0" y="680" width="1200" height="220" fill="#F5F0E6"/>
+            <rect x="470" y="210" width="260" height="44" rx="8" fill="#151817"/>
+            <rect x="445" y="254" width="310" height="426" rx="28" fill="#e6ece8" stroke="#52636A" stroke-width="3"/>
+            <rect x="480" y="355" width="240" height="175" rx="6" fill="#FAF9F6" stroke="#151817" stroke-width="1.5"/>
+            <text x="600" y="415" text-anchor="middle" fill="#151817" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" letter-spacing="4">ELEVATE WEST</text>
+            <text x="600" y="452" text-anchor="middle" fill="#173B2B" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="3">APOTHECARY VESSEL</text>
+            <text x="600" y="492" text-anchor="middle" fill="#52636A" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2">RESPECT THE PLANT</text>
+          </svg>
+        `),
+        kraftPouch: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+            <rect width="1200" height="900" fill="#FAF9F6"/>
+            <rect x="0" y="680" width="1200" height="220" fill="#F5F0E6"/>
+            <rect x="425" y="200" width="350" height="480" rx="14" fill="#c59766" stroke="#8a6239" stroke-width="3"/>
+            <line x1="425" y1="255" x2="775" y2="255" stroke="#8a6239" stroke-width="2" stroke-dasharray="8 6"/>
+            <text x="600" y="380" text-anchor="middle" fill="#151817" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" letter-spacing="5">ELEVATE WEST</text>
+            <text x="600" y="425" text-anchor="middle" fill="#151817" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="3">KRAFT RESERVE EDITION</text>
+          </svg>
+        `),
+        clubApparel: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+            <rect width="1200" height="900" fill="#FAF9F6"/>
+            <rect x="0" y="680" width="1200" height="220" fill="#F5F0E6"/>
+            <path d="M440,220 L535,190 Q600,225 665,190 L760,220 L845,345 L750,395 L715,335 L715,675 L485,675 L485,335 L450,395 L355,345 Z" fill="#151817"/>
+            <text x="600" y="425" text-anchor="middle" fill="#F5F0E6" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" letter-spacing="6">EW</text>
+            <text x="600" y="462" text-anchor="middle" fill="#8FA58E" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="3">RESPECT THE PEOPLE</text>
+          </svg>
+        `),
+        nicheStoneJar: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+            <defs>
+              <radialGradient id="spot" cx="50%" cy="22%" r="55%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#151817" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1200" height="900" fill="#151817"/>
+            <rect x="260" y="110" width="680" height="680" rx="12" fill="#222825" stroke="#52636A" stroke-width="2"/>
+            <rect x="260" y="110" width="680" height="680" fill="url(#spot)"/>
+            <rect x="440" y="640" width="320" height="46" rx="4" fill="#151817"/>
+            <rect x="495" y="275" width="210" height="365" rx="22" fill="#2a3530" stroke="#22C55E" stroke-width="1.5" opacity="0.9"/>
+            <rect x="520" y="235" width="160" height="40" rx="6" fill="#151817"/>
+          </svg>
+        `),
+        portraitOne: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="#222825"/>
+            <circle cx="400" cy="225" r="88" fill="#A87543" opacity="0.85"/>
+            <path d="M220,560 Q235,365 400,365 Q565,365 580,560 Z" fill="#173B2B"/>
+            <text x="400" y="530" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="4">HOSPITALITY PORTRAIT</text>
+          </svg>
+        `),
+        portraitTwo: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="#1b211e"/>
+            <circle cx="400" cy="225" r="88" fill="#8FA58E" opacity="0.8"/>
+            <path d="M220,560 Q235,365 400,365 Q565,365 580,560 Z" fill="#222825" stroke="#F59E0B" stroke-width="2"/>
+            <text x="400" y="530" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="4">GUIDE PORTRAIT</text>
+          </svg>
+        `),
+        portraitThree: "data:image/svg+xml;utf8," + encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="#222825"/>
+            <circle cx="400" cy="225" r="88" fill="#D97706" opacity="0.78"/>
+            <path d="M220,560 Q235,365 400,365 Q565,365 580,560 Z" fill="#151817"/>
+            <text x="400" y="530" text-anchor="middle" fill="#F5F0E6" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="4">CONCIERGE PORTRAIT</text>
+          </svg>
+        `)
+      },
+
+      rackProducts: [
+        {
+          id: "apothecary-jar",
+          title: "Westside Apothecary Jar",
+          collection: "BOTANICAL VESSELS",
+          availability: "In-Club Display · Enquiry Only",
+          description: "Heavy-wall clear glass jar paired with a matte dark closure and structured batch label, inspired by the shelving along the ELEVATE WEST counter.",
+          imageKey: "glassJar",
+          variants: [
+            { label: "Clear Glass / Matte Lid", swatchHex: "#dce3df" },
+            { label: "Botanical Crest Label", swatchHex: "#173B2B" },
+            { label: "Warm Amber Accent", swatchHex: "#F59E0B" }
+          ],
+          defaultVariantIndex: 0
+        },
+        {
+          id: "kraft-pouch",
+          title: "Kraft Reserve Pouch",
+          collection: "PACKAGING EDITION",
+          availability: "Limited Display · Enquiry Only",
+          description: "Unbleached kraft pouch referencing the rustic timber wall racks, crafted with clean seal lines and restrained typographic hierarchy.",
+          imageKey: "kraftPouch",
+          variants: [
+            { label: "Natural Kraft", swatchHex: "#c59766" },
+            { label: "Charcoal Seal", swatchHex: "#222825" }
+          ],
+          defaultVariantIndex: 0
+        },
+        {
+          id: "club-tee",
+          title: "Members Club Heavyweight Tee",
+          collection: "APPAREL DROP",
+          availability: "Club Edition · Enquiry Only",
+          description: "Structured heavyweight garment in deep obsidian with tonal crest detail carrying the signature Respect The People ethos.",
+          imageKey: "clubApparel",
+          variants: [
+            { label: "Obsidian / Sage", swatchHex: "#151817" },
+            { label: "Warm Ivory Print", swatchHex: "#F5F0E6" }
+          ],
+          defaultVariantIndex: 0
+        },
+        {
+          id: "canopy-carafe",
+          title: "Canopy Table Vessel",
+          collection: "HOSPITALITY OBJECTS",
+          availability: "Lounge Edition · Enquiry Only",
+          description: "Balanced architectural vessel designed for table presentation beneath warm globe lighting and reclaimed wood surfaces.",
+          imageKey: "glassJar",
+          variants: [
+            { label: "Frosted Mist", swatchHex: "#8FA58E" },
+            { label: "Slate Trim", swatchHex: "#52636A" }
+          ],
+          defaultVariantIndex: 0
+        }
+      ],
+
+      nichePieces: [
+        {
+          id: "niche-1",
+          title: "Obsidian Niche Vessel 01",
+          variant: "Smoked Glass & Brushed Seal",
+          material: "Recessed dark stone niche · Subtle emerald rim highlight",
+          availability: "Exhibition Piece · Placeholder Status",
+          description: "Presented inside a dark architectural niche where directional warm light catches the glass contour and timber shelving.",
+          imageKey: "nicheStoneJar"
+        },
+        {
+          id: "niche-2",
+          title: "Reclaimed Timber Shelf Study",
+          variant: "Honey Wood & Kraft Format",
+          material: "Kiln-warmed timber grain · Natural kraft paper",
+          availability: "Exhibition Piece · Placeholder Status",
+          description: "Echoing the handcrafted wall racks flanking the EW monogram wall, balancing warm wood tones against deep charcoal.",
+          imageKey: "kraftPouch"
+        },
+        {
+          id: "niche-3",
+          title: "EW Monogram Crest Edition",
+          variant: "Charcoal & Warm Amber",
+          material: "Architectural dark surface · Controlled rim lighting",
+          availability: "Exhibition Piece · Placeholder Status",
+          description: "Centered on the visual language of the ELEVATE WEST feature wall with restrained contrast and calm material depth.",
+          imageKey: "featureWall"
+        },
+        {
+          id: "niche-4",
+          title: "Evening Lounge Garment Study",
+          variant: "Obsidian Cotton Weave",
+          material: "Structured weave · Matte finish",
+          availability: "Exhibition Piece · Placeholder Status",
+          description: "Inspect the garment silhouette and surface texture under low-key ambient lighting with zero visual clutter.",
+          imageKey: "clubApparel"
+        }
+      ],
+
+      loungeZones: [
+        {
+          code: "Zone A",
+          name: "Canopy Counter Pods",
+          description: "Positioned nearest the reclaimed timber counter, foliage canopy, and EW feature wall.",
+          ratePlaceholder: "[Rate Placeholder — Members Session]",
+          seats: [
+            { id: "A1", label: "A1", status: "available" },
+            { id: "A2", label: "A2", status: "available" },
+            { id: "A3", label: "A3", status: "unavailable" },
+            { id: "A4", label: "A4", status: "available" }
+          ]
+        },
+        {
+          code: "Zone B",
+          name: "Social Lounge Seating",
+          description: "Balanced central seating beneath warm globe lights for conversation and unhurried visits.",
+          ratePlaceholder: "[Rate Placeholder — Standard Session]",
+          seats: [
+            { id: "B1", label: "B1", status: "available" },
+            { id: "B2", label: "B2", status: "available" },
+            { id: "B3", label: "B3", status: "available" },
+            { id: "B4", label: "B4", status: "unavailable" }
+          ]
+        },
+        {
+          code: "Zone C",
+          name: "West Quiet Corner",
+          description: "Set toward the slate and timber side framing for a quieter, more private perspective.",
+          ratePlaceholder: "[Rate Placeholder — Private Allocation]",
+          seats: [
+            { id: "C1", label: "C1", status: "available" },
+            { id: "C2", label: "C2", status: "unavailable" },
+            { id: "C3", label: "C3", status: "available" }
+          ]
+        }
+      ],
+
+      membershipTiers: [
+        {
+          name: "Resident Member",
+          eligibility: "21+ or legal age & verified local eligibility",
+          rateNote: "[Membership Rate Placeholder — Upon Application]",
+          summary: "Designed for regular members seeking calm lounge access, priority introductions, and community gatherings.",
+          benefits: [
+            "Members lounge access subject to operating hours",
+            "Invitation to club curations and seasonal evenings",
+            "Direct concierge assistance for visits and seating"
+          ]
+        },
+        {
+          name: "Lounge Guest Pass",
+          eligibility: "Accompanied or age-verified applicant",
+          rateNote: "[Session Pass Placeholder — Subject to Availability]",
+          summary: "An introductory visit format to experience the room architecture, atmosphere, and hospitality firsthand.",
+          benefits: [
+            "Guided walkthrough of the ELEVATE WEST lounge",
+            "Selected seating allocation when available",
+            "Clear overview of club standards and etiquette"
+          ]
+        },
+        {
+          name: "Founding Circle",
+          eligibility: "By invitation & application review",
+          rateNote: "[Enquiry Only — No Fixed Public Rate]",
+          summary: "For early supporters and cultural collaborators aligned with Respect The Plant. Respect The People.",
+          benefits: [
+            "Dedicated host & concierge point of contact",
+            "Early notice of new collection editions and events",
+            "Priority seating requests when capacity allows"
+          ]
+        }
+      ],
+
+      receiptItems: [
+        { id: "rec-lounge", label: "Lounge Session Allocation (Indicative Placeholder)", amount: 150, checked: true },
+        { id: "rec-concierge", label: "Hospitality Concierge Walkthrough (Placeholder)", amount: 80, checked: false },
+        { id: "rec-membership", label: "Membership Application Review (Unpriced — Enquiry Only)", amount: 0, checked: false },
+        { id: "rec-vessel", label: "Curated Vessel & Packaging Viewing (Placeholder)", amount: 120, checked: false }
+      ],
+
+      teamMembers: [
+        {
+          name: "[Host Name Placeholder]",
+          role: "Club Host",
+          bio: "Welcomes guests at the entrance and sets a composed, unhurried tone across the lounge floor.",
+          imageKey: "portraitOne"
+        },
+        {
+          name: "[Guide Name Placeholder]",
+          role: "Botanical & Vessel Guide",
+          bio: "Shares clear, factual notes on jars, kraft editions, and presentation without sales pressure.",
+          imageKey: "portraitTwo"
+        },
+        {
+          name: "[Concierge Name Placeholder]",
+          role: "Member Concierge",
+          bio: "Coordinates seating preferences, visit requests, and member communication.",
+          imageKey: "portraitThree"
+        }
+      ],
+
+      galleryItems: [
+        {
+          id: "gal-1",
+          spanClass: "span-7",
+          category: "ARCHITECTURE",
+          title: "Canopy, Globe Lights & Timber Counter",
+          caption: "Overhead botanical foliage, warm suspended bulbs, reclaimed wood counter, and the EW feature wall.",
+          imageKey: "heroLounge"
+        },
+        {
+          id: "gal-2",
+          spanClass: "span-5",
+          category: "BRAND WALL",
+          title: "ELEVATE WEST — Members Club",
+          caption: "Centered identity wall carrying the Respect The Plant. Respect The People. signature.",
+          imageKey: "featureWall"
+        },
+        {
+          id: "gal-3",
+          spanClass: "span-5",
+          category: "CRAFT & VESSELS",
+          title: "Glass Apothecary & Studio Framing",
+          caption: "Clean studio lighting highlighting vessel geometry and restrained typography.",
+          imageKey: "glassJar"
+        },
+        {
+          id: "gal-4",
+          spanClass: "span-7",
+          category: "DEPTH STUDY",
+          title: "Recessed Niche & Warm Spotlight",
+          caption: "Dark stone and timber depth study with controlled amber and subtle botanical rim accents.",
+          imageKey: "nicheStoneJar"
+        }
+      ]
+    };
+
+    /* 11. Shared State Management */
+    const appState = {
+      activeProductIndex: 0,
+      selectedVariants: {},
+      focusedNicheId: "niche-1",
+      nichePanelOpen: true,
+      loungeMode: "overview",
+      activeZoneCode: "Zone A",
+      selectedSeatId: "A1",
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      marqueePaused: false,
+      mobileMenuOpen: false,
+      lightboxIndex: null
+    };
+
+    function initDefaultVariants() {
+      ELEVATE_CONFIG.rackProducts.forEach((prod) => {
+        appState.selectedVariants[prod.id] = prod.defaultVariantIndex || 0;
+      });
+    }
+
+    function getAssetSrc(key) {
+      return ELEVATE_CONFIG.assets[key] || ELEVATE_CONFIG.assets.heroLounge;
+    }
+
+    /* 12. Individual Interaction Modules */
+    function renderEnvironmentAssets() {
+      const heroImg = document.getElementById("heroBgImg");
+      const clubImg = document.getElementById("clubWallImg");
+      const fpImg = document.getElementById("firstPersonImg");
+
+      if (heroImg) {
+        heroImg.src = getAssetSrc("heroLounge");
+        heroImg.alt = "ELEVATE WEST Members Club interior with botanical foliage canopy, warm globe lighting, reclaimed wooden counter, glass jars, and EW wall";
+      }
+      if (clubImg) {
+        clubImg.src = getAssetSrc("featureWall");
+      }
+      if (fpImg) {
+        fpImg.src = getAssetSrc("heroLounge");
+      }
+    }
+
+    function renderEditorialRack() {
+      const products = ELEVATE_CONFIG.rackProducts;
+      const prod = products[appState.activeProductIndex] || products[0];
+      const vIdx = appState.selectedVariants[prod.id] || 0;
+      const variant = prod.variants[vIdx] || prod.variants[0];
+
+      const imgEl = document.getElementById("rackActiveImg");
+      const tagEl = document.getElementById("rackCollectionTag");
+      const availEl = document.getElementById("rackAvailabilityBadge");
+      const titleEl = document.getElementById("rackActiveTitle");
+      const descEl = document.getElementById("rackActiveDesc");
+      const swatchesEl = document.getElementById("rackVariantSwatches");
+      const selectedLabelEl = document.getElementById("rackSelectedVariantLabel");
+      const thumbsEl = document.getElementById("rackThumbnails");
+
+      if (imgEl) {
+        imgEl.classList.add("is-switching");
+        imgEl.src = getAssetSrc(prod.imageKey);
+        imgEl.alt = `${prod.title} — ${variant.label}`;
+        window.setTimeout(() => imgEl.classList.remove("is-switching"), 180);
+      }
+
+      if (tagEl) tagEl.textContent = prod.collection;
+      if (availEl) availEl.textContent = prod.availability;
+      if (titleEl) titleEl.textContent = prod.title;
+      if (descEl) descEl.textContent = prod.description;
+      if (selectedLabelEl) selectedLabelEl.textContent = variant.label;
+
+      if (swatchesEl) {
+        swatchesEl.innerHTML = prod.variants.map((v, idx) => {
+          const isSelected = idx === vIdx;
+          return `
+            <button
+              type="button"
+              class="swatch-pill ${isSelected ? "active" : ""}"
+              aria-pressed="${isSelected}"
+              data-rack-variant-index="${idx}"
+            >
+              <span class="swatch-dot" style="background-color:${v.swatchHex};" aria-hidden="true"></span>
+              <span>${v.label}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (thumbsEl) {
+        thumbsEl.innerHTML = products.map((item, idx) => {
+          const active = idx === appState.activeProductIndex;
+          return `
+            <button
+              type="button"
+              class="thumb-card ${active ? "active" : ""}"
+              role="tab"
+              aria-selected="${active}"
+              data-rack-thumb-index="${idx}"
+            >
+              <img src="${getAssetSrc(item.imageKey)}" alt="${item.title}" loading="lazy" decoding="async" />
+              <span class="font-display-mark" style="display:block; font-size:0.78rem; font-weight:600;">${item.title}</span>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function stepRackProduct(delta) {
+      const len = ELEVATE_CONFIG.rackProducts.length;
+      appState.activeProductIndex = (appState.activeProductIndex + delta + len) % len;
+      renderEditorialRack();
+      syncNicheWithRack();
+    }
+
+    function syncNicheWithRack() {
+      const matchingNiche = ELEVATE_CONFIG.nichePieces.find((n) => n.id === `niche-${appState.activeProductIndex + 1}`);
+      if (matchingNiche) {
+        appState.focusedNicheId = matchingNiche.id;
+        renderDarkNiches();
+      }
+    }
+
+    function renderDarkNiches() {
+      const gridEl = document.getElementById("nicheGrid");
+      const panelEl = document.getElementById("nicheFocusPanel");
+      const pieces = ELEVATE_CONFIG.nichePieces;
+      const activePiece = pieces.find((p) => p.id === appState.focusedNicheId) || pieces[0];
+
+      if (gridEl) {
+        gridEl.innerHTML = pieces.map((piece) => {
+          const isSelected = appState.nichePanelOpen && piece.id === activePiece.id;
+          const isDimmed = appState.nichePanelOpen && piece.id !== activePiece.id;
+          return `
+            <button
+              type="button"
+              class="niche-card ${isSelected ? "is-selected" : ""} ${isDimmed ? "is-dimmed" : ""}"
+              aria-pressed="${isSelected}"
+              data-niche-id="${piece.id}"
+            >
+              <div class="niche-media">
+                <img src="${getAssetSrc(piece.imageKey)}" alt="${piece.title}" loading="lazy" decoding="async" />
+              </div>
+              <span class="font-mono-spec" style="font-size:0.66rem; color:var(--color-amber); text-transform:uppercase;">
+                ${isSelected ? "FOCAL PIECE" : "INSPECT NICHE"}
+              </span>
+              <h3 class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.2rem;">
+                ${piece.title}
+              </h3>
+              <p class="font-mono-spec" style="font-size:0.74rem; color:var(--ink-muted-dark); margin-top:0.25rem;">
+                ${piece.variant}
+              </p>
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (panelEl) {
+        panelEl.style.display = appState.nichePanelOpen ? "grid" : "none";
+      }
+
+      if (appState.nichePanelOpen && activePiece) {
+        const focusImg = document.getElementById("nicheFocusImg");
+        const focusTitle = document.getElementById("nicheFocusTitle");
+        const focusDesc = document.getElementById("nicheFocusDesc");
+        const focusVariant = document.getElementById("nicheFocusVariant");
+        const focusMaterial = document.getElementById("nicheFocusMaterial");
+        const focusAvail = document.getElementById("nicheFocusAvailability");
+
+        if (focusImg) {
+          focusImg.src = getAssetSrc(activePiece.imageKey);
+          focusImg.alt = activePiece.title;
+        }
+        if (focusTitle) focusTitle.textContent = activePiece.title;
+        if (focusDesc) focusDesc.textContent = activePiece.description;
+        if (focusVariant) focusVariant.textContent = activePiece.variant;
+        if (focusMaterial) focusMaterial.textContent = activePiece.material;
+        if (focusAvail) focusAvail.textContent = activePiece.availability;
+      }
+    }
+
+    function renderSpatialLounge() {
+      const zonesGrid = document.getElementById("seatingZonesGrid");
+      const canvasEl = document.getElementById("floorplanCanvas");
+      const fpStage = document.getElementById("firstPersonStage");
+      const overviewBtn = document.getElementById("modeOverviewBtn");
+      const seatViewBtn = document.getElementById("modeSeatViewBtn");
+      const zoomReadout = document.getElementById("zoomReadout");
+
+      const activeZone = ELEVATE_CONFIG.loungeZones.find((z) => z.code === appState.activeZoneCode) || ELEVATE_CONFIG.loungeZones[0];
+      let foundSeat = null;
+      let foundZone = activeZone;
+
+      for (const z of ELEVATE_CONFIG.loungeZones) {
+        const match = z.seats.find((s) => s.id === appState.selectedSeatId);
+        if (match) {
+          foundSeat = match;
+          foundZone = z;
+          break;
+        }
+      }
+      if (!foundSeat) {
+        foundSeat = activeZone.seats[0];
+      }
+
+      if (zonesGrid) {
+        zonesGrid.innerHTML = ELEVATE_CONFIG.loungeZones.map((zone) => {
+          const isZoneActive = zone.code === foundZone.code;
+          return `
+            <div class="zone-box ${isZoneActive ? "is-active" : ""}" data-zone-code="${zone.code}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <span class="font-mono-spec" style="font-size:0.68rem; color:var(--color-amber); text-transform:uppercase;">${zone.code}</span>
+                <span class="font-mono-spec" style="font-size:0.66rem; color:var(--ink-muted-dark);">${zone.seats.length} SEATS</span>
+              </div>
+              <div class="font-serif-editorial" style="font-size:1.22rem; font-weight:600; margin-top:0.2rem;">${zone.name}</div>
+              <p style="font-size:0.76rem; color:var(--ink-muted-dark); margin-top:0.2rem;">${zone.description}</p>
+              <div class="seat-buttons-wrap">
+                ${zone.seats.map((seat) => {
+                  const isSeatSelected = seat.id === foundSeat.id;
+                  const stateClass = isSeatSelected
+                    ? "state-selected"
+                    : seat.status === "available"
+                      ? "state-available"
+                      : "state-unavailable";
+                  const statusLabel = isSeatSelected ? "selected" : seat.status;
+                  return `
+                    <button
+                      type="button"
+                      class="seat-btn ${stateClass}"
+                      aria-label="Seat ${seat.label} in ${zone.name}, ${statusLabel}"
+                      aria-pressed="${isSeatSelected}"
+                      data-seat-id="${seat.id}"
+                      data-zone-code="${zone.code}"
+                    >
+                      ${seat.label}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (canvasEl) {
+        canvasEl.style.transform = `translate(${appState.panX}px, ${appState.panY}px) scale(${appState.zoom})`;
+      }
+      if (zoomReadout) {
+        zoomReadout.textContent = `${Math.round(appState.zoom * 100)}%`;
+      }
+
+      const isSeatView = appState.loungeMode === "seat";
+      if (canvasEl) canvasEl.style.display = isSeatView ? "none" : "flex";
+      if (fpStage) fpStage.classList.toggle("active", isSeatView);
+      if (overviewBtn) {
+        overviewBtn.classList.toggle("active", !isSeatView);
+        overviewBtn.setAttribute("aria-pressed", String(!isSeatView));
+      }
+      if (seatViewBtn) {
+        seatViewBtn.classList.toggle("active", isSeatView);
+        seatViewBtn.setAttribute("aria-pressed", String(isSeatView));
+      }
+
+      const zName = document.getElementById("summaryZoneName");
+      const zDesc = document.getElementById("summaryZoneDesc");
+      const zCode = document.getElementById("summaryZoneCode");
+      const sId = document.getElementById("summarySeatId");
+      const sStatus = document.getElementById("summarySeatStatus");
+      const sRate = document.getElementById("summarySeatRate");
+      const sightTitle = document.getElementById("sightlineTitle");
+      const sightCaption = document.getElementById("sightlineCaption");
+
+      if (zName) zName.textContent = foundZone.name;
+      if (zDesc) zDesc.textContent = foundZone.description;
+      if (zCode) zCode.textContent = `${foundZone.code} · ${foundZone.name}`;
+      if (sId) sId.textContent = `Chair ${foundSeat.label}`;
+      if (sStatus) {
+        sStatus.textContent = foundSeat.status === "available" ? "Available (Placeholder)" : "Unavailable (Placeholder)";
+        sStatus.style.color = foundSeat.status === "available" ? "var(--color-sage)" : "var(--ink-muted-dark)";
+      }
+      if (sRate) sRate.textContent = foundZone.ratePlaceholder;
+      if (sightTitle) sightTitle.textContent = `${foundZone.name} · Chair ${foundSeat.label}`;
+      if (sightCaption) {
+        sightCaption.textContent = `Simulated view from Chair ${foundSeat.label} (${foundZone.code}) looking toward the timber counter, overhead foliage canopy, and EW feature wall.`;
+      }
+    }
+
+    function adjustZoom(delta) {
+      const next = Math.min(1.45, Math.max(0.85, Number((appState.zoom + delta).toFixed(2))));
+      appState.zoom = next;
+      if (next <= 1) {
+        appState.panX = 0;
+        appState.panY = 0;
+      }
+      renderSpatialLounge();
+    }
+
+    function renderMembershipAndEditorial() {
+      const tiersEl = document.getElementById("membershipTiersGrid");
+      if (tiersEl) {
+        tiersEl.innerHTML = ELEVATE_CONFIG.membershipTiers.map((tier) => `
+          <article class="tier-editorial-card">
+            <div>
+              <span class="font-mono-spec" style="font-size:0.68rem; color:var(--color-amber); text-transform:uppercase;">${tier.eligibility}</span>
+              <h3 class="font-serif-editorial" style="font-size:1.7rem; font-weight:600; margin-top:0.3rem;">${tier.name}</h3>
+              <p style="font-size:0.88rem; color:var(--ink-muted-dark); margin-top:0.4rem;">${tier.summary}</p>
+              <ul class="tier-benefits">
+                ${tier.benefits.map((b) => `<li>— ${b}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-mono-spec" style="font-size:0.74rem; color:var(--color-sage); margin-bottom:0.75rem;">
+                ${tier.rateNote}
+              </p>
+              <a href="#visit-reservation" class="btn btn-secondary-dark" style="width:100%;" data-prefill-topic="Membership Enquiry">
+                ENQUIRE ABOUT MEMBERSHIP
+              </a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      renderReceiptList();
+      renderTeamCards();
+      renderProofGallery();
+    }
+
+    function renderReceiptList() {
+      const listEl = document.getElementById("receiptItemsList");
+      const totalEl = document.getElementById("receiptEstimateValue");
+
+      if (listEl) {
+        listEl.innerHTML = ELEVATE_CONFIG.receiptItems.map((item, idx) => {
+          const priceDisplay = item.amount > 0 ? `R${item.amount}` : "Enquiry Only";
+          return `
+            <div
+              class="receipt-row ${item.checked ? "is-checked" : ""}"
+              role="checkbox"
+              tabindex="0"
+              aria-checked="${item.checked}"
+              data-receipt-index="${idx}"
+            >
+              <div>
+                <div style="font-size:0.88rem; font-weight:600;">${item.label}</div>
+                <div class="font-mono-spec" style="font-size:0.76rem; color:var(--ink-muted-light); margin-top:0.15rem;">
+                  ${priceDisplay}
+                </div>
+              </div>
+              <span class="receipt-stamp">SELECTED ✓</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (totalEl) {
+        const sum = ELEVATE_CONFIG.receiptItems.reduce((acc, row) => acc + (row.checked && row.amount > 0 ? row.amount : 0), 0);
+        totalEl.textContent = `R${sum}`;
+      }
+    }
+
+    function renderTeamCards() {
+      const teamEl = document.getElementById("teamProfilesGrid");
+      if (!teamEl) return;
+
+      teamEl.innerHTML = ELEVATE_CONFIG.teamMembers.map((member) => `
+        <article class="team-card">
+          <img src="${getAssetSrc(member.imageKey)}" alt="${member.role} — ${member.name}" loading="lazy" decoding="async" />
+          <div class="team-card-body">
+            <span class="font-mono-spec" style="font-size:0.68rem; color:var(--color-amber); text-transform:uppercase;">${member.role}</span>
+            <h4 class="font-serif-editorial" style="font-size:1.35rem; font-weight:600; margin-top:0.15rem;">${member.name}</h4>
+            <p style="font-size:0.82rem; color:var(--ink-muted-dark); margin-top:0.3rem;">${member.bio}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderProofGallery() {
+      const galEl = document.getElementById("proofGalleryGrid");
+      if (!galEl) return;
+
+      galEl.innerHTML = ELEVATE_CONFIG.galleryItems.map((item, idx) => `
+        <button
+          type="button"
+          class="gallery-tile ${item.spanClass}"
+          aria-label="Open gallery frame: ${item.title}"
+          data-gallery-index="${idx}"
+        >
+          <img src="${getAssetSrc(item.imageKey)}" alt="${item.title}" loading="lazy" decoding="async" />
+          <div class="gallery-caption-bar">
+            <div>
+              <span class="font-mono-spec" style="display:block; font-size:0.64rem; color:var(--color-amber);">${item.category}</span>
+              <span class="font-serif-editorial" style="font-size:1.15rem; font-weight:600;">${item.title}</span>
+            </div>
+            <span class="font-mono-spec" style="font-size:0.7rem; color:var(--ink-muted-dark);">VIEW +</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openLightbox(index) {
+      const item = ELEVATE_CONFIG.galleryItems[index];
+      const modal = document.getElementById("lightboxModal");
+      if (!item || !modal) return;
+
+      appState.lightboxIndex = index;
+      document.getElementById("lightboxCategory").textContent = item.category;
+      document.getElementById("lightboxTitle").textContent = item.title;
+      document.getElementById("lightboxCaption").textContent = item.caption;
+
+      const img = document.getElementById("lightboxImg");
+      img.src = getAssetSrc(item.imageKey);
+      img.alt = item.title;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.getElementById("lightboxCloseBtn").focus();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      appState.lightboxIndex = null;
+    }
+
+    function syncHeaderAppearance() {
+      const header = document.getElementById("siteHeader");
+      const rackSection = document.getElementById("editorial-rack");
+      if (!header) return;
+
+      const scrollY = window.scrollY;
+      header.classList.toggle("is-scrolled", scrollY > 48);
+
+      if (rackSection) {
+        const rect = rackSection.getBoundingClientRect();
+        const overLightBand = rect.top <= 80 && rect.bottom > 80;
+        header.classList.toggle("is-light-band", overLightBand);
+      }
+
+      const sectionIds = ["club-story", "editorial-rack", "spatial-lounge", "membership", "visit-reservation"];
+      let currentActive = "";
+      for (const id of sectionIds) {
+        const sec = document.getElementById(id);
+        if (!sec) continue;
+        if (sec.getBoundingClientRect().top <= 180) {
+          currentActive = id;
+        }
+      }
+
+      document.querySelectorAll(".nav-link[data-nav-section]").forEach((link) => {
+        link.classList.toggle("active", link.dataset.navSection === currentActive);
+      });
+    }
+
+    function setMobileMenu(open) {
+      appState.mobileMenuOpen = open;
+      const drawer = document.getElementById("mobileDrawer");
+      const openBtn = document.getElementById("mobileMenuOpenBtn");
+      if (drawer) {
+        drawer.classList.toggle("open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+      }
+      if (openBtn) {
+        openBtn.setAttribute("aria-expanded", String(open));
+      }
+      if (open) {
+        document.getElementById("mobileMenuCloseBtn")?.focus();
+      } else {
+        openBtn?.focus();
+      }
+    }
+
+    /* 13. Event Listeners */
+    function bindEvents() {
+      document.getElementById("rackPrevBtn")?.addEventListener("click", () => stepRackProduct(-1));
+      document.getElementById("rackNextBtn")?.addEventListener("click", () => stepRackProduct(1));
+
+      document.getElementById("rackVariantSwatches")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rack-variant-index]");
+        if (!btn) return;
+        const vIdx = Number(btn.dataset.rackVariantIndex);
+        const prod = ELEVATE_CONFIG.rackProducts[appState.activeProductIndex];
+        if (prod) {
+          appState.selectedVariants[prod.id] = vIdx;
+          renderEditorialRack();
+        }
+      });
+
+      document.getElementById("rackThumbnails")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rack-thumb-index]");
+        if (!btn) return;
+        appState.activeProductIndex = Number(btn.dataset.rackThumbIndex);
+        renderEditorialRack();
+        syncNicheWithRack();
+      });
+
+      document.getElementById("marqueeToggleBtn")?.addEventListener("click", (e) => {
+        appState.marqueePaused = !appState.marqueePaused;
+        const strip = document.getElementById("brandMarquee");
+        strip?.classList.toggle("is-paused", appState.marqueePaused);
+        e.currentTarget.textContent = appState.marqueePaused ? "Resume Ticker" : "Pause Ticker";
+      });
+
+      document.getElementById("nicheGrid")?.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-niche-id]");
+        if (!card) return;
+        appState.focusedNicheId = card.dataset.nicheId;
+        appState.nichePanelOpen = true;
+        renderDarkNiches();
+      });
+
+      document.getElementById("resetNicheFocusBtn")?.addEventListener("click", () => {
+        appState.nichePanelOpen = false;
+        renderDarkNiches();
+      });
+
+      document.getElementById("closeNichePanelBtn")?.addEventListener("click", () => {
+        appState.nichePanelOpen = false;
+        renderDarkNiches();
+      });
+
+      document.getElementById("nicheBackToGridBtn")?.addEventListener("click", () => {
+        appState.nichePanelOpen = false;
+        renderDarkNiches();
+      });
+
+      document.getElementById("modeOverviewBtn")?.addEventListener("click", () => {
+        appState.loungeMode = "overview";
+        renderSpatialLounge();
+      });
+
+      document.getElementById("modeSeatViewBtn")?.addEventListener("click", () => {
+        appState.loungeMode = "seat";
+        renderSpatialLounge();
+      });
+
+      document.getElementById("zoomInBtn")?.addEventListener("click", () => adjustZoom(0.15));
+      document.getElementById("zoomOutBtn")?.addEventListener("click", () => adjustZoom(-0.15));
+      document.getElementById("resetViewBtn")?.addEventListener("click", () => {
+        appState.zoom = 1;
+        appState.panX = 0;
+        appState.panY = 0;
+        appState.loungeMode = "overview";
+        renderSpatialLounge();
+      });
+
+      document.getElementById("seatingZonesGrid")?.addEventListener("click", (e) => {
+        const seatBtn = e.target.closest("[data-seat-id]");
+        if (seatBtn) {
+          e.stopPropagation();
+          appState.selectedSeatId = seatBtn.dataset.seatId;
+          appState.activeZoneCode = seatBtn.dataset.zoneCode;
+          renderSpatialLounge();
+          return;
+        }
+        const zoneBox = e.target.closest("[data-zone-code]");
+        if (zoneBox) {
+          appState.activeZoneCode = zoneBox.dataset.zoneCode;
+          const zone = ELEVATE_CONFIG.loungeZones.find((z) => z.code === appState.activeZoneCode);
+          if (zone && zone.seats.length) {
+            appState.selectedSeatId = zone.seats[0].id;
+          }
+          renderSpatialLounge();
+        }
+      });
+
+      const viewport = document.getElementById("floorplanViewport");
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      viewport?.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth <= 720 || appState.loungeMode !== "overview" || appState.zoom <= 1) return;
+        if (e.target.closest("button")) return;
+        isDragging = true;
+        startX = e.clientX - appState.panX;
+        startY = e.clientY - appState.panY;
+        viewport.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        appState.panX = Math.max(-90, Math.min(90, e.clientX - startX));
+        appState.panY = Math.max(-70, Math.min(70, e.clientY - startY));
+        const canvasEl = document.getElementById("floorplanCanvas");
+        if (canvasEl) {
+          canvasEl.style.transform = `translate(${appState.panX}px, ${appState.panY}px) scale(${appState.zoom})`;
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport?.classList.remove("is-dragging");
+      });
+
+      document.getElementById("receiptItemsList")?.addEventListener("click", (e) => {
+        const row = e.target.closest("[data-receipt-index]");
+        if (!row) return;
+        const idx = Number(row.dataset.receiptIndex);
+        if (ELEVATE_CONFIG.receiptItems[idx]) {
+          ELEVATE_CONFIG.receiptItems[idx].checked = !ELEVATE_CONFIG.receiptItems[idx].checked;
+          renderReceiptList();
+        }
+      });
+
+      document.getElementById("receiptItemsList")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const row = e.target.closest("[data-receipt-index]");
+          if (!row) return;
+          e.preventDefault();
+          row.click();
+        }
+      });
+
+      document.getElementById("resetReceiptBtn")?.addEventListener("click", () => {
+        ELEVATE_CONFIG.receiptItems.forEach((item, idx) => {
+          item.checked = idx === 0;
+        });
+        renderReceiptList();
+      });
+
+      document.getElementById("proofGalleryGrid")?.addEventListener("click", (e) => {
+        const tile = e.target.closest("[data-gallery-index]");
+        if (!tile) return;
+        openLightbox(Number(tile.dataset.galleryIndex));
+      });
+
+      document.getElementById("lightboxCloseBtn")?.addEventListener("click", closeLightbox);
+      document.getElementById("lightboxModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "lightboxModal") closeLightbox();
+      });
+
+      document.getElementById("mobileMenuOpenBtn")?.addEventListener("click", () => setMobileMenu(true));
+      document.getElementById("mobileMenuCloseBtn")?.addEventListener("click", () => setMobileMenu(false));
+      document.querySelectorAll(".drawer-nav-link").forEach((a) => {
+        a.addEventListener("click", () => setMobileMenu(false));
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (appState.lightboxIndex !== null) closeLightbox();
+          if (appState.mobileMenuOpen) setMobileMenu(false);
+        }
+      });
+
+      document.getElementById("enquiryForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("visitorName")?.value.trim() || "";
+        const emailVal = document.getElementById("visitorEmail")?.value.trim() || "";
+        const ageVal = document.getElementById("ageConfirm")?.value || "";
+        const notesEl = document.getElementById("enquiryNotes");
+        const feedbackEl = document.getElementById("enquiryFeedback");
+
+        if (!nameVal || !emailVal || !emailVal.includes("@") || !ageVal) {
+          if (feedbackEl) {
+            feedbackEl.style.color = "#fbbf24";
+            feedbackEl.textContent = "Please complete your name, a valid email address, and eligibility confirmation.";
+          }
+          return;
+        }
+
+        const checkedLabels = ELEVATE_CONFIG.receiptItems
+          .filter((item) => item.checked)
+          .map((item) => item.label);
+
+        if (notesEl && !notesEl.value.trim() && checkedLabels.length) {
+          notesEl.value = `Selected brief items: ${checkedLabels.join(", ")} · Seating: ${appState.selectedSeatId}`;
+        }
+
+        if (feedbackEl) {
+          feedbackEl.style.color = "var(--color-emerald)";
+          feedbackEl.textContent = `Demo enquiry preview prepared for ${nameVal} (${appState.selectedSeatId}). No live booking or external submission occurred.`;
+        }
+      });
+
+      window.addEventListener("scroll", syncHeaderAppearance, { passive: true });
+    }
+
+    /* 14. Initialisation */
+    function initElevateWest() {
+      initDefaultVariants();
+      renderEnvironmentAssets();
+      renderEditorialRack();
+      renderDarkNiches();
+      renderSpatialLounge();
+      renderMembershipAndEditorial();
+      bindEvents();
+      syncHeaderAppearance();
+    }
+
+    document.addEventListener("DOMContentLoaded", initElevateWest);
+  </script>
+</body>
+</html>
